@@ -1,77 +1,223 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sveinbjorn Geirsson CV</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #1a1a1a;
-            color: #fff;
-            overflow: hidden;
-        }
-        
-        #pdfContainer {
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        #pdfViewer {
-            flex: 1;
-            border: none;
-            background: #2a2a2a;
-        }
-        
-        .loading {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 18px;
-            color: #888;
-        }
-        
-        .error {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            color: #ff6b6b;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Senior backend and platform engineer in Reykjavík. Financial systems, SaaS on Cloudflare and PostgreSQL, search, and agent tooling, with over a decade of experience.">
+  <meta name="theme-color" content="#f3f4ef">
+  <title>Sveinbjörn Geirsson — Senior Backend &amp; Platform Engineer</title>
+  <link rel="canonical" href="https://sveinbjorn.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sveinbjörn Geirsson — Senior Backend &amp; Platform Engineer">
+  <meta property="og:description" content="Senior backend and platform engineer in Reykjavík. Financial systems, SaaS on Cloudflare and PostgreSQL, search, and agent tooling, with over a decade of experience.">
+  <meta property="og:url" content="https://sveinbjorn.dev/">
+  <meta property="og:image" content="https://sveinbjorn.dev/assets/cv-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sveinbjörn Geirsson — Senior Backend &amp; Platform Engineer — Reykjavík, Iceland">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sveinbjörn Geirsson — Senior Backend &amp; Platform Engineer">
+  <meta name="twitter:description" content="Senior backend and platform engineer in Reykjavík. Financial systems, SaaS on Cloudflare and PostgreSQL, search, and agent tooling, with over a decade of experience.">
+  <meta name="twitter:image" content="https://sveinbjorn.dev/assets/cv-preview.png">
+  <meta name="twitter:image:alt" content="Sveinbjörn Geirsson — Senior Backend &amp; Platform Engineer — Reykjavík, Iceland">
+  <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="view.js" defer></script>
 </head>
 <body>
-    <div id="pdfContainer">
-        <div class="loading" id="loadingMessage">Loading PDF...</div>
-        <iframe id="pdfViewer" style="display: none;"></iframe>
-    </div>
+  <a class="skip-link" href="#experience">Skip to experience</a>
+  <main>
+    <header class="intro">
+      <div>
+        <h1>Sveinbjörn<br>Geirsson</h1>
+        <p class="profession">Senior backend &amp; platform engineer</p>
+        <p class="stack-line">TypeScript · PostgreSQL · Cloudflare Workers · Java / Scala · Rust</p>
+      </div>
+      <div class="contact">
+        <p>Reykjavík · on-site or remote</p>
+        <p class="phone">+354 849 2544</p>
+        <p><a href="mailto:sveinbjorn@sveinbjorn.dev">sveinbjorn@sveinbjorn.dev</a></p>
+        <div class="profiles"><a href="https://github.com/Raudbjorn">GitHub</a><a href="https://linkedin.com/in/sveinbjornG">LinkedIn</a></div>
+        <a class="download" href="Sveinbjorn-Geirsson-CV.pdf" download>Download CV <span>PDF · 2 pages</span></a>
+        <span class="print-url"><a href="https://sveinbjorn.dev/">sveinbjorn.dev</a> · <a href="https://github.com/Raudbjorn">github.com/Raudbjorn</a></span>
+      </div>
+      <p class="summary">Over a decade building financial systems (card settlement at Korta/Rapyd, pension-fund systems for 10 Icelandic funds, including Central Bank regulatory reporting) and now a SaaS platform on Cloudflare and PostgreSQL. I design for failures you can see and code the next engineer can change.</p>
+      <nav aria-label="CV sections"><a href="#experience">Experience</a><a href="#skills">Technical skills</a><a href="#projects">Selected projects</a><a href="#education">Education &amp; recognition</a><a href="#references">References</a></nav>
+    </header>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const pdfViewer = document.getElementById('pdfViewer');
-            const loadingMessage = document.getElementById('loadingMessage');
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <article class="entry">
+        <div class="entry-meta"><p>Aug 2025–present</p><p class="kicker" id="massif-focus">Platform &amp; search</p></div>
+        <div class="entry-body">
+          <h3>Senior Developer <span class="org">· Massif Network</span></h3>
+          <p>Location and media platform for film production. I co-own the platform with the CTO/founder as a two-person engineering team, across application, backend, and infrastructure.</p>
+          <ul class="massif-list">
+            <li class="b-durable">Built durable processing from a PostgreSQL queue (PGMQ) through a broker Worker using Hyperdrive, service bindings, and Durable Object coordination. Bounded execution, retries, and dead-letter handling make failures visible.</li>
+            <li class="b-ci">Reworked test configuration and CI orchestration: a documented warm-cache comparison fell from <strong>9m08s to 3m24s</strong>, with explicit test-environment separation.</li>
+            <li class="b-cloud">Introduced Cloudflare Workers and R2 into the stack for media storage, authenticated image delivery, uploads, and embeddings.</li>
+            <li class="b-monorepo">Consolidated the separate web and admin applications into a pnpm/Turborepo monorepo that later absorbed the Workers services and their tooling.</li>
+            <li class="b-search">Built organization-scoped hybrid and multimodal search with index repair. Ran a 670-case enrichment A/B that detected no relevance gain (p = 0.75), and recorded the result.</li>
+            <li class="b-embed">Built location similarity on Voyage AI embeddings: vector operations score how alike two film locations are, and drive search ranking.</li>
+          </ul>
+          <figure class="diagram">
+            <div class="diagram-wide">
+            <svg viewBox="0 0 600 162" role="img" aria-labelledby="dg-title" aria-describedby="dg-desc">
+              <title id="dg-title">Durable processing path</title>
+              <desc id="dg-desc">A row created in PostgreSQL is dispatched through its work queue (PGMQ) to a broker Worker that leases and retries work with bounded reads, then calls domain Workers over service bindings for metadata, embeddings, search repair and geocoding. Work that exhausts its retries goes to a dead-letter queue.</desc>
+              <defs><marker id="dg-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="dg-head"/></marker></defs>
+              <rect class="dg-box" x="0.5" y="24.5" width="95" height="33"/>
+              <text class="dg-label" x="48" y="45">PostgreSQL</text>
+              <text class="dg-sub" x="48" y="72">row created</text>
+              <line class="dg-line" x1="96" y1="41" x2="114" y2="41" marker-end="url(#dg-arrow)"/>
+              <rect class="dg-box" x="116.5" y="24.5" width="75" height="33"/>
+              <text class="dg-label" x="154" y="45">PGMQ</text>
+              <text class="dg-sub" x="154" y="72">work queue</text>
+              <line class="dg-line" x1="192" y1="41" x2="210" y2="41" marker-end="url(#dg-arrow)"/>
+              <rect class="dg-box" x="212.5" y="24.5" width="131" height="33"/>
+              <text class="dg-label" x="278" y="45">broker Worker</text>
+              <text class="dg-sub" x="278" y="72"><tspan x="278">lease · retry</tspan><tspan x="278" dy="16">bounded reads</tspan></text>
+              <line class="dg-line" x1="344" y1="41" x2="362" y2="41" marker-end="url(#dg-arrow)"/>
+              <rect class="dg-box" x="364.5" y="24.5" width="235" height="33"/>
+              <text class="dg-label" x="482" y="45">domain Workers</text>
+              <text class="dg-sub" x="482" y="72"><tspan x="482">metadata · embeddings</tspan><tspan x="482" dy="16">search repair · geocoding</tspan></text>
+              <text class="dg-sub dg-note" x="364" y="12">service bindings</text>
+              <line class="dg-line" x1="278" y1="94" x2="278" y2="112" marker-end="url(#dg-arrow)"/>
+              <text class="dg-sub dg-note" x="288" y="103">retries exhausted</text>
+              <rect class="dg-box" x="212.5" y="114.5" width="131" height="33"/>
+              <text class="dg-label" x="278" y="135">dead letter</text>
+            </svg>
+            </div>
+            <ol class="diagram-steps" aria-label="Durable processing path">
+              <li><strong>PostgreSQL</strong><span>Row created</span></li>
+              <li><strong>PGMQ</strong><span>Work queue</span></li>
+              <li><strong>Broker Worker</strong><span>Lease · retry · bounded reads</span>
+                <p class="diagram-failure">Retries exhausted: work goes to the <strong>dead-letter queue</strong>.</p>
+              </li>
+              <li><strong>Domain Workers</strong><span>Via service bindings for metadata, embeddings, search repair, and geocoding.</span></li>
+            </ol>
+            <figcaption id="diagram-caption">Durable processing path at Massif: work created in the database survives the trip to the edge, or lands somewhere visible when it doesn’t.</figcaption>
+          </figure>
+          <p class="technology"><strong>Stack:</strong> Cloudflare Workers / R2 / Wrangler · TypeScript · SvelteKit · PostgreSQL / Supabase · Meilisearch · Voyage AI</p>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="entry-meta"><p>2022–2025</p><p class="kicker">Pension systems</p></div>
+        <div class="entry-body">
+          <h3>Software Engineer <span class="org">· Reiknistofa Lífeyrissjóða</span></h3>
+          <p>Shared core systems for <strong>10 Icelandic pension funds</strong>, roughly a third of the market.</p>
+          <ul>
+            <li>Developed and maintained IBM Informix pension systems for payments, collections and contribution statements; mortgages, bonds and securities; and disability, retirement and child-pension applications and other accrued benefits.</li>
+            <li>Integrated RL’s core systems with the Central Bank of Iceland’s reporting system in 2023–2024, including the mortgage-obligation register reporting each fund’s loan balances and arrears.</li>
+            <li>Delivered the quarterly assets, liabilities, and market-exposure report to the Central Bank <strong>on time every quarter</strong>, running it manually when the regulator’s merger into the Central Bank retired the old domain and broke the XML schemas.</li>
+            <li>Set up and operated an X-Road security server answering pension-rights queries from Tryggingastofnun and Sjúkratryggingar Íslands.</li>
+          </ul>
+          <p class="technology"><strong>Stack:</strong> IBM Informix · SQL · X-Road</p>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="entry-meta"><p>2013–2022</p><p class="kicker">Payments &amp; settlement</p></div>
+        <div class="entry-body">
+          <h3>Software Developer, later Senior Developer <span class="org">· Korta (acquired by Rapyd)</span></h3>
+          <p>Joined Korta from university as one of its first developers; later helped newer developers navigate its payment systems. By 2022 Korta processed <strong>~ISK 230bn (≈ $1.7bn) a year</strong>, settled in ISK, EUR, USD, and GBP.</p>
+          <ul>
+            <li>Developed settlement and payment-distribution logic for fees, rolling reserves, refunds, payment splitting and withholding, and settlement-frequency rules across domestic interbank (Central Bank large-value) and SEPA/SWIFT transfers, with logging and traceability throughout.</li>
+            <li>Mapped Visa/Mastercard reconciliation, interchange, and chargeback data to accounting codes across multiple currencies and cost/value dates, classifying transactions by region (domestic/EEA/international) and card product, including when an accounting day could be closed.</li>
+            <li>Processed FX rates from Visa, Mastercard, and central banks for multi-currency settlement.</li>
+            <li>Built volume and balance reporting for payment facilitators, and reporting for fraud and chargeback resolution.</li>
+            <li>Made core financial data available to frontend teams through IBM DB2 data services, without requiring them to know the underlying systems.</li>
+          </ul>
+          <p class="technology"><strong>Stack:</strong> Java · Scala · IBM DB2 · OAuth 2.0</p>
+        </div>
+      </article>
+    </section>
 
-            pdfViewer.src = 'SveinbjornGeirsson.pdf';
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical skills</h2>
+      <dl class="skills">
+        <div class="s-cloud"><dt>Cloudflare</dt><dd>Workers, R2, Wrangler, Hyperdrive, Durable Objects, KV, and Secrets Store; service bindings, local development, staging/production configuration, and deployment workflows.</dd></div>
+        <div class="s-backend"><dt>Backend &amp; data</dt><dd>Multi-tenant SaaS, TypeScript, PostgreSQL, Supabase, SQL and row-level security (RLS), OAuth 2.0, authentication and authorization.</dd></div>
+        <div class="s-search"><dt>Search &amp; delivery</dt><dd>Hybrid search and vector search (Meilisearch), embeddings, retrieval-augmented generation (RAG), retrieval evaluation, Vitest, Playwright, pgTAP, CI/CD.</dd></div>
+        <div class="s-infra"><dt>Infrastructure</dt><dd>Docker / Podman, k3s, Terraform, Ansible, GCP and AWS; observability with Datadog, Prometheus, Sentry, and Grafana / Loki; OpenID Connect; WireGuard / Tailscale.</dd></div>
+        <div class="s-broader"><dt>Broader experience</dt><dd>SvelteKit and Svelte; Java, Scala, and IBM databases in financial systems; Go and Rust developer tools; Python and MCP tooling; C++ / SYCL inference work.</dd></div>
+        <div class="s-lang"><dt>Languages</dt><dd>Icelandic (native), English (fluent).</dd></div>
+      </dl>
+    </section>
 
-            pdfViewer.onload = function() {
-                loadingMessage.style.display = 'none';
-                pdfViewer.style.display = 'block';
-            };
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected projects</h2>
+      <p class="section-intro">Independent work on developer tools, image processing, and local inference.</p>
+      <article class="entry project p-spoon">
+        <div class="entry-meta"><p class="kicker">Developer tooling</p></div>
+        <div class="entry-body">
+          <h3>spoon</h3>
+          <p>A GitHub fork-network analysis tool, written in Go, that discovers forks and ranks them by novelty. Public, 356 commits.</p>
+          <a class="project-link" href="https://github.com/Raudbjorn/spoon">Source on GitHub</a>
+        </div>
+      </article>
+      <article class="entry project p-oss">
+        <div class="entry-meta"><p class="kicker">Open source</p></div>
+        <div class="entry-body">
+          <h3>Accepted open-source contributions</h3>
+          <p>Contributed bounded shell-output capture to Oh My Pi (34.5K GitHub stars) and a public terminal-buffer renderer to Crepuscularity; both accepted upstream.</p>
+          <a class="project-link" href="https://github.com/can1357/oh-my-pi/pull/789">Oh My Pi PR</a> · <a class="project-link" href="https://github.com/tschk/crepuscularity/pull/299">Crepuscularity PR</a>
+        </div>
+      </article>
+      <article class="entry project p-inference">
+        <div class="entry-meta"><p class="kicker">Local inference</p></div>
+        <div class="entry-body">
+          <h3>SYCL &amp; Intel Arc inference work</h3>
+          <p>A local inference runtime integration with supervised model serving, runtime identity checks, and cancellation. Maintained a downstream llama.cpp fork for Intel Arc: SYCL flash-attention and XMX kernel tuning, with reproducible correctness and benchmark checks.</p>
+          <a class="project-link" href="https://github.com/Raudbjorn/ggml-llama.cpp">Intel Arc / llama.cpp fork</a>
+        </div>
+      </article>
+      <article class="entry project p-library">
+        <div class="entry-meta"><p class="kicker">Published library</p></div>
+        <div class="entry-body">
+          <h3>pdq-wasm</h3>
+          <p>WebAssembly bindings for Meta’s PDQ perceptual image hash in a <strong>26 KB</strong> binary. Published on npm with CommonJS and ESM builds, TypeScript types, and CI; runs in the browser and Node.js.</p>
+          <a class="project-link" href="https://www.npmjs.com/package/pdq-wasm">npm package</a> · <a class="project-link" href="https://github.com/Raudbjorn/pdq-wasm">Source on GitHub</a>
+        </div>
+      </article>
+    </section>
 
-            pdfViewer.onerror = function() {
-                loadingMessage.innerHTML = '<div class="error"><h2>Error loading PDF</h2><p>Could not load the PDF file.</p></div>';
-            };
-        });
-    </script>
+    <section class="education" id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education &amp; recognition</h2>
+      <div class="entry">
+        <div class="entry-meta"><p>2010–2013</p></div>
+        <div class="entry-body"><h3>University of Iceland</h3><p>BSc, Computer Science. Teaching assistant during the final two years.</p></div>
+      </div>
+      <div class="entry">
+        <div class="entry-meta"><p>2014–2023</p></div>
+        <div class="entry-body"><h3>Courses</h3><p>Cryptography, Software Security, and Usable Security (Coursera, 2014–15); Functional Programming in Scala (2016); Rust (2018); Ansible (2023).</p></div>
+      </div>
+      <div class="entry">
+        <div class="entry-meta"><p>2016</p></div>
+        <div class="entry-body"><h3>Voting-system security disclosure</h3><p>Identified and reported a CSRF vulnerability in wasa2il, the Icelandic Pirate Party’s online voting system, that could change a logged-in member’s vote. The maintainers acknowledged the report and fixed the affected election methods.</p><a class="project-link" href="https://github.com/piratar/wasa2il/issues/132">Disclosure issue</a></div>
+      </div>
+      <div class="entry">
+        <div class="entry-meta"><p>2021</p></div>
+        <div class="entry-body"><h3>Rapyd internal hackathon winner</h3><p>Part of the winning team, among 200+ participants from 6 countries, building a working WhatsApp wallet proof of concept using the Rapyd Wallet and WhatsApp Business APIs.</p><a class="project-link" href="https://github.com/Rapyd-Samples/whatsapp-checkout">Rapyd sample repo</a></div>
+      </div>
+    </section>
+    <section class="references" id="references" aria-labelledby="references-title">
+      <h2 id="references-title">References</h2>
+      <div class="references-list">
+        <div>
+          <h3>Tómas Árni Jónsson</h3>
+          <p class="role">Software Specialist · Deloitte</p>
+          <p>Worked together on RL’s Central Bank reporting integration, 2023–2024.</p>
+        </div>
+        <div>
+          <h3>Þráinn Guðbjörnsson</h3>
+          <p class="role">Chief Risk Officer · Festa Pension Fund</p>
+          <p>Worked together on Korta’s early systems as two of its first developers, 2013–2017.</p>
+        </div>
+      </div>
+      <p class="reference-note"><em>Contact information available on request.</em></p>
+    </section>
+    <footer><p>Looking for senior software engineering roles.</p><a href="mailto:sveinbjorn@sveinbjorn.dev">sveinbjorn@sveinbjorn.dev</a><span>CV · October 2026</span></footer>
+  </main>
+
 </body>
 </html>
