@@ -1,6 +1,6 @@
 # CV / Ferilskrá
 
-Simple, fast, and reliable CV hosting using GitHub Pages, Cloudflare, and Mozilla's PDF.js.
+Simple, fast, and reliable CV hosting using GitHub Pages, Cloudflare, and the browser's built-in PDF viewer.
 
 ## 🌐 Live Sites
 
@@ -10,9 +10,10 @@ Simple, fast, and reliable CV hosting using GitHub Pages, Cloudflare, and Mozill
 ## 📁 Repository Structure
 
 ```
-├── index.html          # PDF.js viewer wrapper
+├── index.html          # Full-screen iframe around the PDF
 ├── SveinbjornGeirsson.pdf  # CV document
 ├── CNAME               # Custom domain configuration
+├── .well-known/        # webfinger, security.txt, humans.txt, etc.
 └── README.md           # This file
 ```
 
@@ -31,23 +32,19 @@ This setup provides a **zero-cost, highly available** CV hosting solution:
 - **Enhanced HTTPS**: SSL/TLS termination and security features
 - **Analytics & Performance**: Real-time insights and optimization
 
-### Mozilla PDF.js
-- Client-side PDF rendering via `mozilla.github.io/pdf.js`
-- No server-side processing required
-- Full-featured PDF viewer with navigation, zoom, search
-- Works across all modern browsers
+### Browser-native PDF viewer
+- Client-side PDF rendering by the browser itself
+- No third-party hosts or scripts, no server-side processing required
+- Navigation, zoom, and search come from the browser's viewer
 
 ## 🔧 Technical Details
 
 The `index.html` file is a minimal wrapper that:
-1. Loads Mozilla's hosted PDF.js viewer
-2. Passes the PDF URL as a parameter
-3. Provides a clean, full-screen viewing experience
+1. Loads `SveinbjornGeirsson.pdf` (relative path) into a full-screen `<iframe>`
+2. Shows a loading message until the iframe loads
+3. Shows an error message if loading fails
 
-**PDF.js URL structure:**
-```
-https://mozilla.github.io/pdf.js/web/viewer.html?file=${encodeURIComponent(pdfUrl)}
-```
+The PDF filename is hard-coded in `index.html`; replace the PDF in place to update the CV.
 
 ## 🌍 Benefits
 
@@ -67,9 +64,9 @@ https://mozilla.github.io/pdf.js/web/viewer.html?file=${encodeURIComponent(pdfUr
 
 ## 🌐 Domain Configuration
 
-The CNAME file contains the custom domain, enabling GitHub Pages to serve content at:
-- `sveinbjorn.dev` (English version)
-- `sveinbjörn.is` (Icelandic version)
+The CNAME file in this repo contains `sveinbjorn.dev`, so GitHub Pages serves the English version there.
+
+The Icelandic version (`sveinbjörn.is`) is served from a separate repository.
 
 Cloudflare DNS is configured with CNAME flattening to point the root domains to the respective GitHub Pages URLs.
 

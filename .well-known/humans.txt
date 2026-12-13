@@ -4,7 +4,6 @@ Site: https://sveinbjorn.dev
 Location: Iceland
 
 /* SITE */
-Last update: 2024/01/16
+Last update: 2026/10/06
 Standards: HTML5, CSS3
-Components: Font Awesome
 Software: VS Code, Git
